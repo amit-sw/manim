@@ -1,0 +1,78 @@
+I want to show an animation using Manim.
+
+The screen has:
+On left-hand side: a computer screen with two lines: We start with the first line as: "What is the capital of France?"
+In the middle: Is a machinery (labelled LLM) with output as an array of three elements, each being a word and a number. The array is empty at the start.
+On the right hand side: Empty at start. As the animation runs, it picks and displays the winner, and then animation shows the winner being sent to the left-hand side.
+
+At Step 1, the LLM shows the following 
+
+Prob(next token = “The”) = 0.6
+Prob(next token = “A”) = 0.01
+Prob(next token = “France”) = 0.1
+
+We briefly show the following strategies available, and pick "Greedy":
+Greedy: Pick the one with the highest odds
+Top-k: Pick from the k highest-probability tokens; ignore the rest
+Top-p: Pick from highest-probability tokens with cumulative probability over p
+Temperature: Adjusts the probability function distribution to increase/reduce peaks
+
+This leads to the LLM selecting "The", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The "
+
+The second step leads to the following probabilities.
+Prob(next token = “capital”) = 0.9
+Prob(next token = “city”) = 0.04
+Prob(next token = “world”) = 0.0000001
+
+This leads to the LLM selecting "capital", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The capital"
+ 
+
+The next step leads to the following probabilities:
+Prob(next token = “of”) = 0.99
+Prob(next token = “city”) = 0.004
+Prob(next token = “Rome”) = 0.0000001
+
+This leads to the LLM selecting "of", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The capital of"
+
+The next step leads to the following probabilities:
+Prob(next token = “France”) = 0.99
+Prob(next token = “England”) = 0.001
+Prob(next token = “computers”) = 0.0000001
+
+This leads to the LLM selecting "France", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The capital of France"
+
+The next step leads to the following probabilities:
+
+Prob(next token = “is”) = 0.99
+Prob(next token = “was”) = 0.004
+Prob(next token = “can”) = 0.0000001
+
+This leads to the LLM selecting "is", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The capital of France is"
+ 
+The next step leads to the following probabilities:
+
+Prob(next token = “Paris”) = 0.99
+Prob(next token = “not”) = 0.004
+Prob(next token = “world”) = 0.0000001
+
+This leads to the LLM selecting "Paris", sending it to the second line in the left-hand side, so it becomes:
+"What is the capital of France?
+The capital of France is Paris"
+
+The next step leads to the following probabilities:
+
+Prob(next token = “<END-OF-STREAM”) = 0.99
+Prob(next token = “,”) = 0.004
+Prob(next token = “world”) = 0.0000001
+
+This leads to the LLM selecting "<END-OF-STREAM>", which concludes this process.

@@ -1,0 +1,7 @@
+streamlit
+langchain
+langsmith
+openai
+langchain_community
+langgraph
+manim

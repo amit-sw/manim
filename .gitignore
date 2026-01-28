@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.so
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+.mypy_cache/
+.pytype/
+.ruff_cache/
+.pyre/
+.env
+.venv/
+venv/
+ENV/
+*.log
+
+# Node
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+coverage/
+.nyc_output/
+dist/
+build/
+lib/
+.eslintcache
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
